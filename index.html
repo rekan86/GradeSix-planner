@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 6 AI Lesson Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">6<span>+</span></div>
+  <div><div class="brand">GRADE 6 <b>LESSON PLANNER</b></div><small>AI-powered weekly mathematics planning</small></div>
+  <div class="top-tag">PERSONAL TEACHER WORKSPACE</div>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">YOUR WEEKLY PLANNING ASSISTANT</p>
+      <h1>Plan five lessons.<br><span>One polished document.</span></h1>
+      <p class="hero-copy">Enter each day's topic and your examples. Generate a structured academic plan and export it as an editable Word document.</p>
+    </div>
+    <div class="hero-art"><div class="paper"><div class="paper-line blue"></div><div class="paper-line"></div><div class="paper-line"></div><div class="paper-line short"></div><div class="paper-check">✓</div></div><div class="orb"></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">STEP 01</p><h2>Weekly information</h2></div><span class="pill">Sunday – Thursday</span></div>
+    <div class="meta-grid">
+      <label>Instructor name<input id="instructor" value="{{ instructor }}" placeholder="Your full name"></label>
+      <label>Subject / Course<input value="Mathematics" disabled></label>
+      <label>Class<input value="Grade 6" disabled></label>
+      <label>Week number / name<input id="week" placeholder="e.g. 10th week"></label>
+      <label class="date-label">Date range<input id="dates" placeholder="e.g. 22/11/2026 – 26/11/2026"></label>
+      <label>Lesson duration<input id="duration" value="35 minutes"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">STEP 02</p><h2>Daily topics and examples</h2><p class="muted">Enter all five topics in the correct order. Add page numbers, exercise numbers, or your own examples when available.</p></div><span class="counter">5 LESSONS</span></div>
+    <div id="days" class="day-list">
+      {% for day in days %}
+      <article class="day-card" data-day="{{ day }}">
+        <div class="day-number">{{ "%02d"|format(loop.index) }}</div>
+        <div class="day-content">
+          <div class="day-title"><h3>{{ day }}</h3><span class="day-hint">{% if loop.index == 1 %}Start of the week{% elif loop.index == 5 %}End of the week{% else %}Daily lesson{% endif %}</span></div>
+          <label>Lesson topic <input class="topic" placeholder="{% if loop.index == 1 %}e.g. Introduction to Integers{% elif loop.index == 2 %}e.g. Solving Integer Exercises{% else %}Enter this day's Grade 6 mathematics topic{% endif %}"></label>
+          <label>Examples / textbook references <textarea class="examples" rows="2" placeholder="e.g. Page 42, exercises 1–5; examples: -4 + 7, 12 - 18. You can leave this empty."></textarea></label>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="generate">✦ Generate my weekly plan</button>
+      <button class="btn btn-light" id="clear">Clear all fields</button>
+    </div>
+    <p class="note">AI mode: Add your OpenAI API key in the .env file. Without a key, the planner uses its built-in lesson-planning generator.</p>
+  </section>
+
+  <section class="panel result-panel" id="resultPanel" hidden>
+    <div class="section-heading"><div><p class="eyebrow">STEP 03</p><h2>Your generated plan</h2><p class="muted">Review the five days before exporting to Word.</p></div><span class="pill success">Ready to review</span></div>
+    <div id="preview"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="download">↓ Download Word document (.docx)</button>
+      <button class="btn btn-light" id="save">Save to my history</button>
+    </div>
+    <p id="saveMessage" class="success-message"></p>
+  </section>
+
+  <section class="panel history-panel">
+    <div class="section-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Saved lesson plans</h2><p class="muted">Plans saved in your local database appear here.</p></div><button class="btn btn-light btn-small" id="refresh">Refresh</button></div>
+    <div id="history" class="history-list"><p class="muted">Loading saved plans…</p></div>
+  </section>
+  <footer>Grade 6 Mathematics • Weekly planning workspace <span>Designed for your teaching workflow</span></footer>
+</main>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
